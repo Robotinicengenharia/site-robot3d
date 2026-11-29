@@ -81,7 +81,7 @@ section{animation:fade .6s ease both}
 .steps em{color:var(--ac);font-style:normal;font-family:Orbitron,Inter,sans-serif;font-size:12px}
 .ring{position:absolute;right:-30px;top:8px;width:220px;height:220px;border-radius:50%;border:1px dashed var(--ac);opacity:.35;animation:spin 30s linear infinite;pointer-events:none}
 @keyframes spin{to{transform:rotate(360deg)}}
-.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:20;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:ping 2.4s infinite;transition:transform .2s}
+.fab{position:fixed;right:18px;bottom:calc(94px + env(safe-area-inset-bottom,0px));z-index:20;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:ping 2.4s infinite;transition:transform .2s}
 .fab:hover{transform:scale(1.1)}.fab.hide{display:none}.fab svg{width:30px;height:30px;fill:#fff}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55),0 10px 30px rgba(0,0,0,.4)}70%,100%{box-shadow:0 0 0 18px rgba(37,211,102,0),0 10px 30px rgba(0,0,0,.4)}}
 .bawrap{position:relative;height:180px;border-radius:8px;overflow:hidden;background:var(--bg);user-select:none;-webkit-user-select:none}
@@ -362,7 +362,7 @@ function renderCatalog(){const ps=S.products.filter(p=>p.on);$('#navLoja').class
 $('#chips').innerHTML=cats.map(c=>`<span class="chip ${c===cat?'on':''}" data-c="${esc(c)}">${esc(c)}</span>`).join('');
 $$('#chips .chip').forEach(e=>e.onclick=()=>{cat=e.dataset.c;renderCatalog()});
 const l=ps.filter(p=>cat==='Todos'||p.cat===cat);
-$('#catalog').innerHTML=l.length?l.map(p=>`<div class="card"><div class="pimg">${p.img?`<img src="${p.img}" alt="${esc(p.nome)}">`:esc(p.emoji)}</div><span class="tag">${esc(p.cat)}</span><h3 style="margin-top:6px">${esc(p.nome)}</h3><p class="mut" style="margin:0 0 8px;font-size:13px">${esc(p.desc)}</p><div class="price">${BRL(p.preco)}</div><p style="margin:10px 0 0"><a class="btn" href="${wa('Olá! Tenho interesse no produto: '+p.nome+' ('+BRL(p.preco)+')')}">Pedir no WhatsApp</a></p></div>`).join(''):'<p class="mut">Nenhum produto pronto no momento — fazemos seu projeto sob medida!</p>'}
+$('#catalog').innerHTML=l.length?l.map(p=>`<div class="card"><div class="pimg">${p.img?`<img src="${p.img}" alt="${esc(p.nome)}">`:esc(p.emoji)}</div><span class="tag">${esc(p.cat)}</span><h3 style="margin-top:6px">${esc(p.nome)}</h3><p class="mut" style="margin:0 0 8px;font-size:13px">${esc(p.desc)}</p><div class="price">${BRL(p.preco)}</div><p style="margin:10px 0 0"><a class="btn" target="_blank" rel="noopener" href="${wa('Olá! Tenho interesse no produto: '+p.nome+' ('+BRL(p.preco)+')')}">Pedir no WhatsApp</a></p></div>`).join(''):'<p class="mut">Nenhum produto pronto no momento — fazemos seu projeto sob medida!</p>'}
 
 /* project form */
 function projMsg(){return `Olá! Quero um orçamento.
@@ -372,13 +372,14 @@ Projeto: ${$('#pjDesc').value}
 Material: ${$('#pjMat').value}
 Quantidade: ${$('#pjQtd').value}
 Prazo: ${$('#pjPrazo').value||'a combinar'}`}
-$('#fProj').onsubmit=e=>{e.preventDefault();location.href=wa(projMsg())};
-$('#pjMail').onclick=()=>{if(!$('#fProj').reportValidity())return;location.href='mailto:'+S.cfg.mail+'?subject='+encodeURIComponent('Orçamento de impressão 3D')+'&body='+encodeURIComponent(projMsg())};
+const go=u=>{const w=window.open(u,'_blank');if(w){try{w.opener=null}catch(e){}}else location.href=u};
+$('#fProj').onsubmit=e=>{e.preventDefault();go(wa(projMsg()))};
+$('#pjMail').onclick=()=>{if(!$('#fProj').reportValidity())return;go('mailto:'+S.cfg.mail+'?subject='+encodeURIComponent('Orçamento de impressão 3D')+'&body='+encodeURIComponent(projMsg()))};
 
 /* contact / config */
 function renderCfg(){const c=S.cfg;$('#logoT').innerHTML=esc(c.nome).replace(/(printer|3d)$/i,'<span data-t="$1">$1</span>');document.title=c.nome+' — Impressão 3D sob medida';$('#foot').innerHTML='© '+new Date().getFullYear()+' '+esc(c.nome)+' · impressão 3D · <a href="mailto:'+esc(c.mail)+'">'+esc(c.mail)+'</a>';
 const waDirect='https://wa.me/'+c.wa+'?text='+encodeURIComponent('Olá! Vim pelo site e quero fazer um projeto sob medida.');
-$('#cWa').textContent='+'+c.wa;$('#cWa').href='https://wa.me/'+c.wa;$('#waFab').href=waDirect;$('#heroWaBtn').href=waDirect;$('#heroMailBtn').href='mailto:'+c.mail;$('#cMail').textContent=c.mail;$('#cMail').href='mailto:'+c.mail;$('#cIg').textContent=c.ig;
+$('#cWa').textContent='+'+c.wa;$('#cWa').href='https://wa.me/'+c.wa;$('#waFab').href=waDirect;$('#heroWaBtn').href=waDirect;$('#heroMailBtn').href='mailto:'+c.mail;$('#cMail').textContent=c.mail;$('#cMail').href='mailto:'+c.mail;$('#cIg').textContent=c.ig;['#cWa','#cMail','#waFab','#heroWaBtn','#heroMailBtn'].forEach(i=>{$(i).target='_blank';$(i).rel='noopener'});
 $('#cfNome').value=c.nome;$('#cfWa').value=c.wa;$('#cfMail').value=c.mail;$('#cfIg').value=c.ig}
 $('#cfSave').onclick=()=>{S.cfg={nome:$('#cfNome').value,wa:$('#cfWa').value.replace(/\D/g,''),mail:$('#cfMail').value,ig:$('#cfIg').value};save();renderAll()};
 $('#bkExp').onclick=()=>{const a=document.createElement('a');a.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(S));a.download='backup-loja3d.json';a.click()};
