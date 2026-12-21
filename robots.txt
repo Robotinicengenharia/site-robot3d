@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.robot3d.com.br/sitemap.xml
+Sitemap: https://robot3d.com.br/sitemap.xml
